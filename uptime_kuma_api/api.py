@@ -283,6 +283,7 @@ def _check_arguments_monitor(kwargs) -> None:
         MonitorType.REAL_BROWSER: ["url"],
         MonitorType.KAFKA_PRODUCER: ["kafkaProducerTopic", "kafkaProducerMessage"],
         MonitorType.TAILSCALE_PING: ["hostname"],
+        MonitorType.SMTP: ["hostname", "port"],
     }
     type_ = kwargs["type"]
     required_args = required_args_by_type[type_]
@@ -788,6 +789,9 @@ class UptimeKumaApi(object):
             jsonPath: str = None,
             expectedValue: str = None,
 
+            # SMTP
+            smtpSecurity: str = None,
+
             # KAFKA_PRODUCER
             kafkaProducerBrokers: list[str] = None,
             kafkaProducerTopic: str = None,
@@ -925,7 +929,7 @@ class UptimeKumaApi(object):
                 "grpcMetadata": grpcMetadata,
             })
 
-        # PORT, PING, DNS, STEAM, MQTT, RADIUS, TAILSCALE_PING
+        # PORT, PING, DNS, STEAM, MQTT, RADIUS, TAILSCALE_PING, SMTP
         data.update({
             "hostname": hostname,
         })
@@ -935,7 +939,7 @@ class UptimeKumaApi(object):
             "packetSize": packetSize,
         })
 
-        # PORT, DNS, STEAM, MQTT, RADIUS
+        # PORT, DNS, STEAM, MQTT, RADIUS, SMTP
         if not port:
             if type == MonitorType.DNS:
                 port = 53
@@ -944,6 +948,12 @@ class UptimeKumaApi(object):
         data.update({
             "port": port,
         })
+
+        # SMTP
+        if type == MonitorType.SMTP:
+            data.update({
+                "smtpSecurity": smtpSecurity,
+            })
 
         # DNS
         data.update({

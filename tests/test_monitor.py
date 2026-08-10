@@ -372,6 +372,19 @@ class TestMonitor(UptimeKumaTestCase):
         }
         self.do_test_monitor_type(expected_monitor)
 
+    def test_monitor_type_smtp(self):
+        if parse_version(self.api.version) < parse_version("2.0"):
+            self.skipTest("Unsupported in this Uptime Kuma version")
+
+        expected_monitor = {
+            "type": MonitorType.SMTP,
+            "name": "monitor 1",
+            "hostname": "127.0.0.1",
+            "port": 25,
+            "smtpSecurity": "starttls"
+        }
+        self.do_test_monitor_type(expected_monitor)
+
     def test_delete_not_existing_monitor(self):
         with self.assertRaises(UptimeKumaException):
             self.api.delete_monitor(42)

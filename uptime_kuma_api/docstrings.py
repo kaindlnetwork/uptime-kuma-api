@@ -68,6 +68,11 @@ def monitor_docstring(mode) -> str:
             - "SOA"
             - "SRV"
             - "TXT"
+        :param str, optional smtpSecurity: SMTP Security for ``type`` :attr:`~.MonitorType.SMTP`, defaults to None. Available values are:
+
+            - "secure"
+            - "nostarttls"
+            - "starttls"
         :param str, optional mqttUsername: MQTT Username, defaults to None
         :param str, optional mqttPassword: MQTT Password, defaults to None
         :param str, optional mqttTopic: MQTT Topic, defaults to None

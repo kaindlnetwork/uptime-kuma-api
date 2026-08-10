@@ -25,7 +25,8 @@ titles = {
     "json-query": "HTTP(s) - Json Query",
     "real-browser": "HTTP(s) - Browser Engine (Chrome/Chromium)",
     "kafka-producer": "Kafka Producer",
-    "tailscale-ping": "Tailscale Ping"
+    "tailscale-ping": "Tailscale Ping",
+    "smtp": "SMTP"
 }
 
 
