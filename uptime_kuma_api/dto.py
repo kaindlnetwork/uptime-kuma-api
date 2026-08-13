@@ -369,7 +369,12 @@ class MonitorBuilder:
     def with_rabbitmq_password(self, value: Optional[str]) -> 'MonitorBuilder':
         self._data['rabbitmqPassword'] = value
         return self
-    
+
+    # 2.1.0
+    def with_screenshot_delay(self, value: Optional[int]) -> 'MonitorBuilder':
+        self._data['screenshot_delay'] = value
+        return self
+
     def build(self) -> dict:
         """Build and return the monitor configuration dictionary."""
         return self._data.copy()
