@@ -815,6 +815,9 @@ class UptimeKumaApi(object):
             mqttWebsocketPath: str = None,
             rabbitmqUsername: str = None,
             rabbitmqPassword: str = None,
+
+            # 2.1.0
+            screenshot_delay: int = None,
     ) -> dict:
         if accepted_statuscodes is None:
             accepted_statuscodes = ["200-299"]
@@ -953,6 +956,21 @@ class UptimeKumaApi(object):
         if type == MonitorType.SMTP:
             data.update({
                 "smtpSecurity": smtpSecurity,
+            })
+
+        # REAL_BROWSER
+        #
+        # The server waits this many milliseconds after the page has loaded
+        # before taking the screenshot, so a page that renders its content
+        # from JavaScript is judged on what it finally shows.
+        #
+        # Gated on 2.1.0: the field does not exist in 2.0.x, where the server
+        # would drop it. It also bounds the value against the monitor's
+        # interval (below both 0.8x and 0.5x of it, in milliseconds) and
+        # rejects anything outside that range.
+        if type == MonitorType.REAL_BROWSER and parse_version(self.version) >= parse_version("2.1"):
+            data.update({
+                "screenshot_delay": screenshot_delay,
             })
 
         # DNS

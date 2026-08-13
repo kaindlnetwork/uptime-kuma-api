@@ -110,6 +110,12 @@ def monitor_docstring(mode) -> str:
             - **accessKeyId** (*str*, *optional*): AccessKey Id, defaults to None
             - **secretAccessKey** (*str*, *optional*): Secret AccessKey, defaults to None
             - **sessionToken** (*str*, *optional*): Session Token, defaults to None
+        :param int, optional screenshot_delay: Screenshot delay in milliseconds for ``type``
+            :attr:`~.MonitorType.REAL_BROWSER`, defaults to None. The server waits this long
+            after the page has loaded before taking the screenshot, so a page that renders its
+            content from JavaScript is judged on what it finally shows. Requires Uptime Kuma
+            2.1.0 or newer; on older servers the value is not sent. The server rejects a value
+            that is not below both 0.8x and 0.5x of ``interval`` (in milliseconds).
     """
 
 
